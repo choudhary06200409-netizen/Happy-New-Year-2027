@@ -53,6 +53,8 @@ function App() {
   const [supportNote, setSupportNote] = useState('A little gift for the creator');
   const [upiQr, setUpiQr] = useState('');
   const [copied, setCopied] = useState(false);
+  const [showGreeting, setShowGreeting] = useState(false);
+  const [tourStep, setTourStep] = useState(-1);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -82,6 +84,7 @@ function App() {
     // They can still change it in the form before generating a card.
     setFrom(name);
     setEntered(true);
+    setShowGreeting(true);
   };
 
   const amountValue = supportAmount === 'custom' ? Number(customAmount) : Number(supportAmount);
@@ -350,7 +353,7 @@ function App() {
               Create a greeting that feels like it was made just for them. This is Krishna’s little winter experience, and you’re part of it now.
             </p>
             <div className="hero-actions">
-              <button className="button button-gold" onClick={() => { setView('create'); setShowResult(false); }}>
+              <button className={'button button-gold ' + (tourStep === 0 ? 'tour-spotlight' : '')} onClick={() => { setView('create'); setShowResult(false); if (tourStep === 0) setTourStep(1); }}>
                 <Gift size={18} /> Create a little magic <ArrowRight size={16} />
               </button>
               <button className="button button-quiet" onClick={() => setView('gift')}>
@@ -387,7 +390,7 @@ function App() {
           </div>
 
           <div className="countdown-panel">
-            <div className="countdown-intro"><span className="tiny-star">✧</span><div><b>THE MOMENT IS ALMOST HERE</b><small>Counting down to a fresh chapter</small></div></div>
+            <div className="countdown-intro"><span className="tiny-star">✧</span><div><b>{remaining > 0 ? 'THE MOMENT IS ALMOST HERE' : 'A NEW CHAPTER HAS BEGUN'}</b><small>{remaining > 0 ? 'Counting down to a fresh chapter' : 'The countdown is over. The celebration continues.'}</small></div></div>
             <div className="countdown-units">
               {[[days, 'DAYS'], [hours, 'HOURS'], [minutes, 'MINUTES'], [seconds, 'SECONDS']].map(([value, label]) => (
                 <div className="count-unit" key={label}><b>{String(value).padStart(2, '0')}</b><small>{label}</small></div>
@@ -413,7 +416,7 @@ function App() {
             <p>Put a name to the feeling. We’ll turn it into a greeting they can open anywhere.</p>
           </div>
           <div className="builder-layout">
-            <div className="form-card">
+            <div className={'form-card ' + (tourStep === 1 ? 'tour-spotlight' : '')}>
               <div className="form-section-title"><span>01</span><div><b>THE PEOPLE</b><small>Who is this little surprise from and for?</small></div></div>
               <label htmlFor="sender">YOUR NAME</label>
               <input id="sender" value={from} onChange={event => setFrom(event.target.value)} placeholder="The sender's name" maxLength={40} />
@@ -429,7 +432,7 @@ function App() {
 
               <div className="form-divider" />
               <div className="form-section-title"><span>03</span><div><b>THE FEELING</b><small>Choose the look that says it best.</small></div></div>
-              <div className="theme-options">
+              <div className={'theme-options ' + (tourStep === 2 ? 'tour-spotlight' : '')}>
                 {themes.map(item => (
                   <button key={item.id} className={'theme-choice ' + (theme === item.id ? 'selected' : '')} onClick={() => setTheme(item.id)}>
                     <span className="theme-emoji">{item.emoji}</span><span className="theme-copy"><b>{item.label}</b><small>{item.detail}</small></span>{theme === item.id && <Check size={16} />}
@@ -442,7 +445,7 @@ function App() {
               </select>
               <label className="custom-toggle"><input type="checkbox" checked={customEnabled} onChange={event => setCustomEnabled(event.target.checked)} /><span className="toggle-ui" /><span><b>Add my own words</b><small>Make it even more personal (optional)</small></span></label>
               {customEnabled && <textarea value={custom} onChange={event => setCustom(event.target.value)} placeholder="Write a few words from the heart…" rows={4} maxLength={260} />}
-              <button className="button button-gold button-wide" onClick={generate}><QrCode size={18} /> Create my greeting & QR <ArrowRight size={16} /></button>
+              <button className={'button button-gold button-wide ' + (tourStep === 3 ? 'tour-spotlight' : '')} onClick={generate}><QrCode size={18} /> Create my greeting & QR <ArrowRight size={16} /></button>
               <p className="privacy-hint"><Sparkles size={13} /> Your greeting is encoded in its link. No account or database needed.</p>
             </div>
 
@@ -533,6 +536,42 @@ function App() {
         <span><b>Send a gift to the creator</b><small>A little kindness goes a long way</small></span>
         <ArrowRight size={16} />
       </button>
+
+      {showGreeting && (
+        <div className="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="krishna-greeting-title">
+          <div className="onboarding-card">
+            <div className="onboarding-icon">✦</div>
+            <div className="eyebrow"><span /> A PERSONAL NEW YEAR WISH <span /></div>
+            <h2 id="krishna-greeting-title">Happy New Year,<br /><em>{visitorName}!</em></h2>
+            <p>May 2027 bring you beautiful beginnings, meaningful moments and countless reasons to smile.</p>
+            <div className="onboarding-signoff">With warm wishes,<br /><b>Krishna</b> · Your host & creator</div>
+            <button className="button button-gold button-wide" onClick={() => { setShowGreeting(false); setTourStep(0); }}>Continue to your experience <ArrowRight size={16} /></button>
+          </div>
+        </div>
+      )}
+
+      {tourStep >= 0 && !showGreeting && (
+        <div className="tour-guide" role="dialog" aria-live="polite" aria-label="Gift creation walkthrough">
+          <div className="tour-guide-top"><span>YOUR FIRST GIFT JOURNEY</span><button onClick={() => setTourStep(-1)} aria-label="Skip tutorial"><X size={16} /></button></div>
+          <div className="tour-progress"><span style={{ width: ((tourStep + 1) * 25) + '%' }} /></div>
+          <div className="tour-step-label">STEP {tourStep + 1} OF 4</div>
+          <h3>{['Start with a little magic','Make it personal','Choose the mood','Create and share'][tourStep]}</h3>
+          <p>{[
+            'Tap “Create a little magic” to open your own greeting-card studio.',
+            'Your name is already filled in as the sender. Add the person you want to surprise and choose the occasion.',
+            'Pick a visual theme and a message that feels right. You can also write your own words.',
+            'When your card feels ready, create its unique link and QR code. Download or share it with someone special.'
+          ][tourStep]}</p>
+          <div className="tour-guide-actions">
+            <button className="tour-skip" onClick={() => setTourStep(-1)}>Skip tour</button>
+            <button className="button button-gold" onClick={() => {
+              if (tourStep === 0) { setView('create'); setShowResult(false); }
+              if (tourStep === 3) { setTourStep(-1); return; }
+              setTourStep(current => current + 1);
+            }}>{tourStep === 3 ? 'Finish tour' : 'Next'} <ArrowRight size={15} /></button>
+          </div>
+        </div>
+      )}
 
       {supportOpen && (
         <div className="support-overlay" onClick={() => setSupportOpen(false)}>
