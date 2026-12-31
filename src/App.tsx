@@ -78,6 +78,9 @@ function App() {
       return;
     }
     setVisitorName(name);
+    // Start the card creator with the visitor's own name as the sender.
+    // They can still change it in the form before generating a card.
+    setFrom(name);
     setEntered(true);
   };
 
@@ -339,9 +342,9 @@ function App() {
       {view === 'home' && (
         <section className="home-page">
           <div className="hero-copy">
-            <div className="visitor-greeting">A WARM WELCOME, {visitorName.toUpperCase()} <span>✦</span></div>
-            <div className="eyebrow"><span /> THE YEAR OF NEW BEGINNINGS <span /></div>
-            <h1>Some moments<br />deserve to be <em>unwrapped.</em></h1>
+            <div className="eyebrow"><span /> YOUR LITTLE WINTER WORLD IS READY <span /></div>
+            <h1 className="hero-display-name">Welcome,<br /><em>{visitorName || 'friend'}!</em></h1>
+            <h2 className="hero-secondary-title">Some moments deserve to be unwrapped.</h2>
             <p className="hero-description">
               A little corner of the internet for big feelings, fresh starts, and the people who make life brighter.
               Create a greeting that feels like it was made just for them. This is Krishna’s little winter experience, and you’re part of it now.
