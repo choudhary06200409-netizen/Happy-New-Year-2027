@@ -43,6 +43,7 @@ function App() {
   const [link, setLink] = useState('');
   const [showResult, setShowResult] = useState(false);
   const [giftRevealed, setGiftRevealed] = useState(false);
+  const [giftOpening, setGiftOpening] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [supportAmount, setSupportAmount] = useState('51');
@@ -225,8 +226,13 @@ function App() {
   };
 
   const openGift = () => {
-    setGiftRevealed(true);
+    if (giftOpening || giftRevealed) return;
+    setGiftOpening(true);
     setCelebrating(true);
+    window.setTimeout(() => {
+      setGiftRevealed(true);
+      setGiftOpening(false);
+    }, 900);
     window.setTimeout(() => setCelebrating(false), 7200);
   };
 
@@ -441,7 +447,7 @@ function App() {
               <div className="eyebrow"><span /> SOMEONE THOUGHT OF YOU <span /></div>
               <h1>A little surprise<br />is waiting, <em>{recipient}.</em></h1>
               {!giftRevealed && (
-                <button className="unwrap-area" onClick={openGift} aria-label="Open your gift">
+                <button className={"unwrap-area " + (giftOpening ? "is-opening" : "")} onClick={openGift} disabled={giftOpening} aria-label="Open your gift">
                   <div className="gift-box gift-box-opening">
                     <span className="gift-box-lid"><i /></span>
                     <span className="gift-box-body"><i /></span>
