@@ -238,3 +238,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* The box opens first; the greeting is revealed after the lid clears. */
+.unwrap-area.is-opening .gift-box-lid{animation:unwrap-lid .9s cubic-bezier(.16,.74,.28,1) forwards}
+.unwrap-area.is-opening .gift-box{animation:box-pop .9s ease both}
+.unwrap-area.is-opening .gift-bow{opacity:0;transition:opacity .22s ease .16s}
+@keyframes unwrap-lid{
+  0%{transform:rotate(0) translateY(0);opacity:1}
+  32%{transform:rotate(-38deg) translate(-8px,-18px)}
+  100%{transform:rotate(-138deg) translate(-45px,-88px);opacity:.1}
+}
+@keyframes box-pop{
+  0%,100%{transform:scale(1.16) translateY(0)}
+  35%{transform:scale(1.24) translateY(-12px)}
+  70%{transform:scale(1.12) translateY(3px)}
+}
