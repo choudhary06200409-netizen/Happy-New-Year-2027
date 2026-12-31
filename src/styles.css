@@ -254,3 +254,44 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   35%{transform:scale(1.24) translateY(-12px)}
   70%{transform:scale(1.12) translateY(3px)}
 }
+
+
+/* Personal welcome gate shown before the main experience on every fresh visit. */
+.welcome-gate{position:relative;z-index:2;min-height:calc(100vh - 42px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 0 24px;overflow:hidden}
+.welcome-brand{position:relative;z-index:1;margin-bottom:23px;color:#f1d59f;font:bold 19px Georgia,serif;letter-spacing:.02em}
+.welcome-brand>span:first-child{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:8px;border:1px solid #e5c78a80;border-radius:50%;font-size:17px}
+.welcome-brand>span:last-child{color:#9eacc0}
+.welcome-card{position:relative;isolation:isolate;overflow:hidden;width:min(690px,100%);padding:clamp(30px,6vw,62px) clamp(20px,6vw,64px) 35px;border:1px solid #e1c99158;border-radius:30px;background:linear-gradient(145deg,#ffffff13,#ffffff07);backdrop-filter:blur(22px);box-shadow:0 32px 100px #02071375;text-align:center}
+.welcome-orbit{position:absolute;z-index:-1;width:360px;height:190px;border:1px solid #e5d5b51c;border-radius:50%;pointer-events:none}
+.welcome-orbit-one{top:-130px;left:-80px;transform:rotate(28deg)}
+.welcome-orbit-two{right:-130px;bottom:-120px;transform:rotate(-28deg)}
+.welcome-gift{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 21px;border:1px solid #e7ca9166;border-radius:24px;background:linear-gradient(145deg,#e9cb9230,#ffffff08);font-size:36px;box-shadow:0 12px 38px #e9cb9218;animation:gift-float 4s ease-in-out infinite}
+.welcome-card .eyebrow{font-size:8px;letter-spacing:.2em}
+.welcome-card h1{margin:22px 0 16px;color:#fffaf1;font:500 clamp(39px,6.4vw,62px)/1.07 'Playfair Display',Georgia,serif;letter-spacing:-.035em}
+.welcome-card h1 em{color:#e8cc96;font-weight:500}
+.welcome-copy{max-width:485px;margin:0 auto 26px;color:#c3cdd9;font-size:12px;line-height:1.9}
+.welcome-form{max-width:440px;margin:0 auto;text-align:left}
+.welcome-form label{display:block;margin:0 0 8px;color:#e5ca95;font-size:8px;font-weight:700;letter-spacing:.18em}
+.welcome-form input{width:100%;min-height:52px;padding:0 16px;border:1px solid #ffffff32;border-radius:12px;background:#091426b8;color:#fffaf2;font-size:13px;outline:none}
+.welcome-form input::placeholder{color:#8f9bad}
+.welcome-form input:focus{border-color:#e8cd98;box-shadow:0 0 0 3px #e8cd9818}
+.welcome-form .button{margin-top:13px}
+.welcome-privacy{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:19px;color:#9fabbc;font-size:9px;line-height:1.6}
+.welcome-privacy svg{flex:none;color:#e4c88f}
+.welcome-credit{margin-top:29px;color:#d9c18d;font-size:8px;letter-spacing:.23em}
+.welcome-footnote{margin-top:22px;color:#9facc0;font-size:8px;letter-spacing:.2em;text-align:center}
+.visitor-greeting{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 13px;border:1px solid #e4c78c50;border-radius:100px;background:#ffffff08;color:#e9d29f;font-size:8px;font-weight:700;letter-spacing:.18em}
+.visitor-greeting span{font-size:12px}
+@media(max-width:620px){
+ .welcome-gate{min-height:calc(100vh - 28px);padding:25px 0 18px}
+ .welcome-brand{font-size:17px;margin-bottom:17px}
+ .welcome-card{padding:31px 19px 27px;border-radius:23px}
+ .welcome-card .eyebrow{font-size:7px;gap:7px;letter-spacing:.15em}
+ .welcome-card .eyebrow>span{width:13px}
+ .welcome-card h1{font-size:clamp(38px,11vw,49px);margin:19px 0 14px}
+ .welcome-copy{font-size:10px;margin-bottom:22px}
+ .welcome-form input{min-height:49px;font-size:12px}
+ .welcome-privacy{font-size:8px}
+ .welcome-footnote{font-size:7px;letter-spacing:.13em}
+ .visitor-greeting{font-size:7px;margin-bottom:16px}
+}
