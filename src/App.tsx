@@ -32,6 +32,8 @@ function readParam(key: string) {
 function App() {
   const [now, setNow] = useState(Date.now());
   const [view, setView] = useState<'home' | 'create' | 'gift'>(readParam('to') ? 'gift' : 'home');
+  const [visitorName, setVisitorName] = useState('');
+  const [entered, setEntered] = useState(false);
   const [from, setFrom] = useState(readParam('from'));
   const [to, setTo] = useState(readParam('to'));
   const [occasion, setOccasion] = useState<Occasion>((readParam('occasion') as Occasion) || 'New Year');
@@ -69,6 +71,16 @@ function App() {
   const incomingTheme = (readParam('theme') as Theme) || 'midnight';
   const incomingOccasion = readParam('occasion') || 'New Year';
   const incomingMessage = readParam('message') || presets[0];
+  const enterExperience = () => {
+    const name = visitorName.trim();
+    if (!name) {
+      window.alert('Please enter your beautiful name first.');
+      return;
+    }
+    setVisitorName(name);
+    setEntered(true);
+  };
+
   const amountValue = supportAmount === 'custom' ? Number(customAmount) : Number(supportAmount);
   const validAmount = Number.isFinite(amountValue) && amountValue > 0;
   const amountText = validAmount ? amountValue.toFixed(2) : '';
@@ -292,6 +304,27 @@ function App() {
 
       {celebrating && <div className="celebration-rain" aria-hidden="true">{confetti}</div>}
 
+      {!entered ? (
+        <section className="welcome-gate">
+          <div className="welcome-brand"><span>✳</span> 2027<span>.exe</span></div>
+          <div className="welcome-card">
+            <div className="welcome-orbit welcome-orbit-one" />
+            <div className="welcome-orbit welcome-orbit-two" />
+            <div className="welcome-gift">🎁</div>
+            <div className="eyebrow"><span /> A LITTLE WINTER HELLO FROM KRISHNA <span /></div>
+            <h1>Before we begin,<br />tell me your <em>beautiful name.</em></h1>
+            <p className="welcome-copy">This little corner of the internet was created by Krishna, with warmth, wonder and a little New Year magic. Come on in — this experience is for you.</p>
+            <form className="welcome-form" onSubmit={(event) => { event.preventDefault(); enterExperience(); }}>
+              <label htmlFor="visitor-name">WHAT SHOULD I CALL YOU?</label>
+              <input id="visitor-name" autoFocus value={visitorName} onChange={event => setVisitorName(event.target.value)} placeholder="Please enter your beautiful name..." maxLength={40} />
+              <button className="button button-gold button-wide" type="submit">Enter my little winter world <ArrowRight size={17} /></button>
+            </form>
+            <div className="welcome-privacy"><Heart size={13} /> Just a friendly hello. Your name stays in this visit and isn't sent to a server.</div>
+            <div className="welcome-credit">CREATED WITH ♡ BY KRISHNA</div>
+          </div>
+          <div className="welcome-footnote">TAKE A BREATH · MAKE A WISH · LET THE MAGIC BEGIN</div>
+        </section>
+      ) : <>
       <header className="topbar">
         <button className="brand" onClick={() => { setView('home'); window.history.replaceState({}, '', baseUrl); }}>
           <span className="brand-mark">✳</span>
@@ -306,11 +339,12 @@ function App() {
       {view === 'home' && (
         <section className="home-page">
           <div className="hero-copy">
+            <div className="visitor-greeting">A WARM WELCOME, {visitorName.toUpperCase()} <span>✦</span></div>
             <div className="eyebrow"><span /> THE YEAR OF NEW BEGINNINGS <span /></div>
             <h1>Some moments<br />deserve to be <em>unwrapped.</em></h1>
             <p className="hero-description">
               A little corner of the internet for big feelings, fresh starts, and the people who make life brighter.
-              Create a greeting that feels like it was made just for them.
+              Create a greeting that feels like it was made just for them. This is Krishna’s little winter experience, and you’re part of it now.
             </p>
             <div className="hero-actions">
               <button className="button button-gold" onClick={() => { setView('create'); setShowResult(false); }}>
@@ -318,6 +352,9 @@ function App() {
               </button>
               <button className="button button-quiet" onClick={() => setView('gift')}>
                 I have a gift link <ArrowRight size={16} />
+              </button>
+              <button className="button button-quiet" onClick={() => setSupportOpen(true)}>
+                <Heart size={16} /> Send Krishna a gift
               </button>
             </div>
             <div className="hero-proof"><span>✦</span> No account needed <i /> Free to create <i /> Made to be shared</div>
@@ -445,7 +482,7 @@ function App() {
           {recipient ? (
             <>
               <div className="eyebrow"><span /> SOMEONE THOUGHT OF YOU <span /></div>
-              <h1>A little surprise<br />is waiting, <em>{recipient}.</em></h1>
+              <h1>A little surprise<br />is waiting, <em>{visitorName || recipient}.</em></h1>
               {!giftRevealed && (
                 <button className={"unwrap-area " + (giftOpening ? "is-opening" : "")} onClick={openGift} disabled={giftOpening} aria-label="Open your gift">
                   <div className="gift-box gift-box-opening">
@@ -463,7 +500,7 @@ function App() {
                 <div className="received-card">
                   <div className="received-sparkle">✦　✧　✦</div>
                   <span className="received-label">{incomingOccasion.toUpperCase()} · A PERSONAL NOTE</span>
-                  <h2>Dear <em>{recipient}</em>,</h2>
+                  <h2>Dear <em>{visitorName || recipient}</em>,</h2>
                   <p className="received-message">{incomingMessage}</p>
                   <div className="received-signoff">With warm wishes,<br /><b>{sender || 'Someone special'}</b></div>
                   <div className="received-footer">MAY WONDERFUL THINGS FIND YOU ♡</div>
@@ -524,6 +561,7 @@ function App() {
           </div>
         </div>
       )}
+      </>}
     </main>
   );
 }
