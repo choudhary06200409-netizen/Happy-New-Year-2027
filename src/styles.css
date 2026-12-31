@@ -295,3 +295,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .welcome-footnote{font-size:7px;letter-spacing:.13em}
  .visitor-greeting{font-size:7px;margin-bottom:16px}
 }
+
+
+/* Put the visitor's own name at the centre of the welcome experience. */
+.hero-copy .hero-display-name{font-size:clamp(58px,7.5vw,98px);line-height:.99;letter-spacing:-.045em;margin:22px 0 18px}
+.hero-copy .hero-display-name em{display:inline-block;color:#f0d39a}
+.hero-copy .hero-secondary-title{max-width:500px;margin:0 0 17px;color:#f1e9db;font:500 clamp(20px,2.4vw,29px)/1.35 'Playfair Display',Georgia,serif;letter-spacing:-.015em}
+@media(max-width:620px){
+ .hero-copy .hero-display-name{font-size:clamp(56px,15vw,76px);margin:18px 0 15px}
+ .hero-copy .hero-secondary-title{font-size:21px;margin-bottom:13px}
+}
