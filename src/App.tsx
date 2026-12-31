@@ -21,7 +21,7 @@ const presets = [
   'You deserve every bit of happiness coming your way. Keep shining!'
 ];
 
-const baseUrl = 'https://happy-new-year-2027-kk-e298.vercel.app/';
+const baseUrl = window.location.origin + '/';
 const creatorUpi = 'krishnakrchoudhary0606@oksbi';
 const creatorName = 'Krishna';
 
@@ -33,7 +33,7 @@ function App() {
   const [now, setNow] = useState(Date.now());
   const [view, setView] = useState<'home' | 'create' | 'gift'>(readParam('to') ? 'gift' : 'home');
   const [visitorName, setVisitorName] = useState('');
-  const [entered, setEntered] = useState(false);
+  const [entered, setEntered] = useState(Boolean(readParam('to')));
   const [from, setFrom] = useState(readParam('from'));
   const [to, setTo] = useState(readParam('to'));
   const [occasion, setOccasion] = useState<Occasion>((readParam('occasion') as Occasion) || 'New Year');
